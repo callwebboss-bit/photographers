@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>סטודיו לומייר · בונה חבילת צילום בוטיק</title>
-<meta name="description" content="הרכיבו את חבילת הצילום הבוטיק שלכם 12,000 תמחור אישי בזמן אמת, ללא הפתעות">
+<meta name="description" content="הרכיבו את חבילת הצילום הבוטיק שלכם - תמחור אישי בזמן אמת, ללא הפתעות">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
@@ -362,6 +362,73 @@ label { cursor: pointer; }
   display: flex; align-items: center; gap: 10px; font-size: 12px; color: #fca5a5;
 }
 
+/* ─── PREMIUM SOLO BANNER ─── */
+.promo-banner {
+  position: relative;
+  border: 2px solid var(--burg);
+  border-radius: 20px;
+  background: var(--white);
+  padding: 28px 24px 20px;
+  margin-bottom: 32px;
+  box-shadow: 0 15px 40px rgba(139,0,0,.10);
+  overflow: visible;
+  animation: fadeUp .5s .1s both;
+}
+.promo-badge {
+  position: absolute;
+  top: -14px;
+  right: 20px;
+  background: #f1c40f;
+  color: var(--burg);
+  padding: 4px 16px;
+  font-weight: 800;
+  font-size: 11px;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+  border: 1px solid var(--burg);
+  letter-spacing: .3px;
+}
+.promo-price-block {
+  text-align: center;
+  background: var(--soft);
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+.promo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--black);
+}
+.promo-item i { margin-top: 2px; flex-shrink: 0; }
+.promo-wa-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #22c55e;
+  color: #fff;
+  text-decoration: none;
+  padding: 16px;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 12px;
+  transition: background .2s, transform .2s;
+  font-family: 'Heebo', sans-serif;
+}
+.promo-wa-btn:hover { background: #16a34a; transform: translateY(-1px); }
+.promo-addon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.promo-addon i { font-size: 18px; flex-shrink: 0; }
+
 @media print { #price-bar, #smart-alert, #mobile-sticky-nav, .no-print { display: none !important; } }
 </style>
 </head>
@@ -413,6 +480,88 @@ label { cursor: pointer; }
     </p>
   </section>
 
+  <!-- ══════════════════════════════════════
+       PREMIUM SOLO BANNER
+  ══════════════════════════════════════ -->
+  <div class="promo-banner no-print" id="promo-banner">
+
+    <!-- Close button -->
+    <button onclick="document.getElementById('promo-banner').style.display='none'"
+      style="position:absolute;top:12px;left:12px;background:none;border:none;cursor:pointer;color:#bbb;font-size:18px;line-height:1;z-index:2;" title="סגור">×</button>
+
+    <!-- Time-limited badge -->
+    <div class="promo-badge">⚡ מבצע מוגבל בזמן</div>
+
+    <!-- Header -->
+    <div style="text-align:center; margin-bottom:20px;">
+      <h2 style="font-family:'Cormorant Garamond',serif; color:var(--burg); margin:0; font-size:clamp(1.5rem,4vw,2rem); font-weight:900; line-height:1.2;">
+        אירוע קטן. שמחה ענקית.
+      </h2>
+      <p style="color:var(--muted); font-size:14px; margin-top:7px;">
+        כל מה שהאירוע שלכם צריך - בחבילת פרימיום אחת, מחיר אחד שקוף
+      </p>
+    </div>
+
+    <!-- Price block -->
+    <div class="promo-price-block">
+      <div style="text-decoration:line-through; color:#aaa; font-size:13px; margin-bottom:3px;">
+        מחיר מחירון: 4,850 ₪
+      </div>
+      <div style="display:flex; align-items:baseline; justify-content:center; gap:8px; flex-wrap:wrap;">
+        <span style="font-family:'Cormorant Garamond',serif; color:var(--burg); font-size:clamp(2.2rem,6vw,3rem); font-weight:900; line-height:1;">
+          2,800 ₪
+        </span>
+        <span style="font-size:12px; color:var(--muted);">כולל מע"מ</span>
+      </div>
+      <div style="margin-top:8px;">
+        <span class="badge badge-green" style="font-size:11px; padding:3px 10px;">חיסכון של 2,050 ₪ · 42% הנחה</span>
+      </div>
+    </div>
+
+    <!-- Included items -->
+    <div style="margin-bottom:20px;">
+      <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:12px;">
+        חבילת Solo Premium כוללת:
+      </div>
+      <ul style="list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:9px;">
+        <li class="promo-item"><i class="fa-solid fa-camera" style="color:var(--burg);"></i> <span>צילום סטילס אמנותי + עריכה מלאה</span></li>
+        <li class="promo-item"><i class="fa-solid fa-video" style="color:var(--burg);"></i> <span>וידאו קולנועי Cinematic</span></li>
+        <li class="promo-item"><i class="fa-brands fa-instagram" style="color:var(--burg);"></i> <span>קליפ Highlights לשיתוף</span></li>
+        <li class="promo-item"><i class="fa-solid fa-images" style="color:var(--burg);"></i> <span>גלריה דיגיטלית לאורחים</span></li>
+      </ul>
+    </div>
+
+    <!-- CTA -->
+    <a href="https://wa.me/972587555456?text=היי, אשמח לבדוק זמינות לחבילת Solo Premium (2,800 ₪)"
+       target="_blank" rel="noopener"
+       class="promo-wa-btn">
+      <i class="fa-brands fa-whatsapp" style="font-size:20px;"></i>
+      בדקו זמינות לתאריך שלכם ב-WhatsApp
+    </a>
+    <p style="text-align:center; font-size:11px; color:var(--muted); margin-top:8px;">
+      מענה מהיר מובטח · ללא התחייבות · ניתן לפריסה ל-12 תשלומים
+    </p>
+
+    <!-- Add-ons row -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; background:var(--soft); padding:14px; border-radius:10px; margin-top:6px;">
+      <div class="promo-addon">
+        <i class="fa-solid fa-magnet" style="color:var(--gold);"></i>
+        <div>
+          <div style="font-weight:800; font-size:12px;">מגנטים פרימיום</div>
+          <div style="color:var(--burg); font-weight:700; font-size:13px;">750 ₪</div>
+        </div>
+      </div>
+      <div class="promo-addon">
+        <i class="fa-solid fa-book-open" style="color:var(--gold);"></i>
+        <div>
+          <div style="font-weight:800; font-size:12px;">אלבום יוקרתי</div>
+          <div style="color:var(--burg); font-weight:700; font-size:13px;">650 ₪</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
   <!-- DISCOUNT BAR (hidden until enough is selected) -->
   <div id="disc-wrap" style="display:none;">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
@@ -433,7 +582,7 @@ label { cursor: pointer; }
 
     <h2 style="font-size:28px; font-weight:700; margin-bottom:4px;">מהו האירוע שלכם?</h2>
     <p style="color:var(--muted); margin-bottom:26px; font-size:15px;">
-      בחרו את קטגוריית האירוע 12,000 שפת ההמלצות תותאם אוטומטית
+      בחרו את קטגוריית האירוע - שפת ההמלצות תותאם אוטומטית
     </p>
 
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:28px;">
@@ -533,7 +682,7 @@ label { cursor: pointer; }
 
     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-bottom:28px;">
 
-      <!-- Stills 12,000 always on, read-only -->
+      <!-- Stills - always on, read-only -->
       <div class="svc-card sel" style="cursor:default; opacity:.85;">
         <div style="display:flex; gap:12px; align-items:flex-start;">
           <div style="width:38px;height:38px;min-width:38px;border-radius:9px;background:var(--burg-t);display:flex;align-items:center;justify-content:center;">
@@ -687,7 +836,7 @@ label { cursor: pointer; }
 
     <h2 style="font-size:28px; font-weight:700; margin-bottom:4px;">שדרוגי פרימיום</h2>
     <p style="color:var(--muted); margin-bottom:26px; font-size:15px;">
-      כל שדרוג מוסיף ממד נוסף לסיפור שלכם 12,000 בחרו בתשוקה
+      כל שדרוג מוסיף ממד נוסף לסיפור שלכם - בחרו בתשוקה
     </p>
 
     <!-- Pre-event -->
@@ -779,7 +928,7 @@ label { cursor: pointer; }
         תוצאות פרימיום בטכנולוגיית בינה מלאכותית · הנחת חבילה 500 ₪ בבחירת 2 שירותים ומעלה
       </p>
       <div id="ai-bundle-notice" style="display:none; background:rgba(184,151,58,.15); border:1px solid rgba(184,151,58,.35); border-radius:8px; padding:9px 13px; margin-bottom:14px; font-size:12px; color:#e8c96c; font-weight:700;">
-        ✦ הנחת חבילת AI פועלת 12,000 חיסכון של 500 ₪ 🎉
+        ✦ הנחת חבילת AI פועלת - חיסכון של 500 ₪ 🎉
       </div>
       <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px;">
 
@@ -850,7 +999,7 @@ label { cursor: pointer; }
       <i class="fa-solid fa-wand-magic-sparkles" style="color:#93c5fd; font-size:18px; flex-shrink:0;"></i>
       <div>
         <div style="color:#fff; font-size:13px; font-weight:700; margin-bottom:2px;">✨ כברירת מחדל: עריכת צבע חכמה ב-AI ללא תוספת תשלום</div>
-        <div style="color:#9ca3af; font-size:11px;">כל חבילה כוללת Color Grading אוטומטי ב-AI 12,000 הסטנדרט החדש של איכות פרימיום</div>
+        <div style="color:#9ca3af; font-size:11px;">כל חבילה כוללת Color Grading אוטומטי ב-AI - הסטנדרט החדש של איכות פרימיום</div>
       </div>
     </div>
 
@@ -899,11 +1048,11 @@ label { cursor: pointer; }
       </div>
       <div class="legal-row">
         <input type="checkbox" id="l2">
-        <label for="l2"><strong>אחריות שירות:</strong> אנו עובדים עם רשת צלמים מפוקחת בלבד. במקרה חריג, נדאג להחלפת צלם/ת ברמה זהה או גבוהה יותר 12,000 ללא עלות נוספת.</label>
+        <label for="l2"><strong>אחריות שירות:</strong> אנו עובדים עם רשת צלמים מפוקחת בלבד. במקרה חריג, נדאג להחלפת צלם/ת ברמה זהה או גבוהה יותר - ללא עלות נוספת.</label>
       </div>
       <div class="legal-row">
         <input type="checkbox" id="l3">
-        <label for="l3"><strong>מדיניות ביטולים:</strong> עד 60 יום לפני האירוע 12,000 החזר מלא. עד 30 יום 12,000 50% החזר. פחות מ-30 יום 12,000 ללא החזר. נגמישות במקרים חריגים.</label>
+        <label for="l3"><strong>מדיניות ביטולים:</strong> עד 60 יום לפני האירוע - החזר מלא. עד 30 יום - 50% החזר. פחות מ-30 יום - ללא החזר. נגמישות במקרים חריגים.</label>
       </div>
       <div class="legal-row">
         <input type="checkbox" id="l4">
@@ -921,7 +1070,7 @@ label { cursor: pointer; }
       <span><strong style="color:#fca5a5;">⚡ המחיר מובטח ל-48 שעות הקרובות בלבד</strong> · נותרו תאריכים ספורים לחודש הקרוב</span>
     </div>
 
-    <!-- Action buttons 12,000 WhatsApp FIRST per Israeli UX research -->
+    <!-- Action buttons - WhatsApp FIRST per Israeli UX research -->
     <button class="btn btn-wa btn-w100" onclick="APP.sendWhatsApp()" style="margin-bottom:12px; font-size:17px; padding:18px;">
       <i class="fa-brands fa-whatsapp" style="font-size:22px;"></i>
       שלח בוואטסאפ וקבל אישור מיידי ✅
@@ -978,7 +1127,7 @@ label { cursor: pointer; }
 
 <script>
 /* ================================================================
-   APP 12,000 Single Namespace, Clean Architecture
+   APP - Single Namespace, Clean Architecture
    All IDs used in JS are explicitly declared here.
 ================================================================ */
 const APP = (() => {
@@ -1131,7 +1280,7 @@ const APP = (() => {
     const sub  = document.getElementById('disc-sub');
     const bdg  = document.getElementById('disc-badge');
     if (final >= PRICE.pkgThreshold) {
-      txt.innerHTML = `<span style="color:var(--green);font-weight:800">✓ הנחת חבילה 12% פועלת 12,000 חסכתם ${pkgDiscount.toLocaleString()} ₪!</span>`;
+      txt.innerHTML = `<span style="color:var(--green);font-weight:800">✓ הנחת חבילה 12% פועלת - חסכתם ${pkgDiscount.toLocaleString()} ₪!</span>`;
       sub.textContent = '';
       bdg.textContent = '';
     } else {
@@ -1377,7 +1526,7 @@ const APP = (() => {
 
   function mobileNext() { next(); }
 
-  // ── STEP 5 12,000 SUMMARY ──────────────────────────────────────────
+  // ── STEP 5 - SUMMARY ──────────────────────────────────────────
   function renderSummary() {
     const { items, final, pkgDiscount } = calcPrice();
     const dateStr = state.eventDate
@@ -1547,7 +1696,7 @@ const APP = (() => {
       + `\n⏱️ שעות צילום: ${state.hours}`
       + `\n✨ שירותים: ${svcList}`
       + `\n\n💰 השקעה מתוכננת: ${final.toLocaleString()} ₪`
-      + `\n\nאשמח לאישור זמינות לתאריך ולסגירת הפרטים 12,000 מחכה לתשובתכם! 🙏`;
+      + `\n\nאשמח לאישור זמינות לתאריך ולסגירת הפרטים - מחכה לתשובתכם! 🙏`;
 
     window.open(`https://wa.me/972587555456?text=${encodeURIComponent(msg)}`, '_blank');
   }
@@ -1627,7 +1776,7 @@ const APP = (() => {
     txt += `Breakdown:\n`;
     items.forEach(it => txt += `  ${it.label}: ${it.price >= 0 ? '+' : ''}${it.price.toLocaleString()} ₪\n`);
     txt += `\nTOTAL: ${final.toLocaleString()} ₪\n`;
-    txt += `\nTel: 058-755-5456\n* Estimate only 12,000 not a binding contract.`;
+    txt += `\nTel: 058-755-5456\n* Estimate only - not a binding contract.`;
     navigator.clipboard.writeText(txt)
       .then(() => toast('✅ הצעת המחיר הועתקה ללוח!', 'success', 3000))
       .catch(() => alert(txt));
@@ -1641,7 +1790,7 @@ const APP = (() => {
   // ── INIT ──────────────────────────────────────────────────────
   function init() {
     renderProgress();
-    // Default: 8 hours preset selected 12,000 renders 7,840 ₪ immediately
+    // Default: 8 hours preset selected - renders 7,840 ₪ immediately
     setPreset(8, 'chronicle');
     renderPrice();
     // Close modal on overlay click
